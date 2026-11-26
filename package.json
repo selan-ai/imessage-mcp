@@ -1,0 +1,54 @@
+{
+  "name": "@selan-ai/imessage-mcp",
+  "version": "0.1.0",
+  "description": "Your Mac's Messages for Claude and any MCP client: conversations by person, every message's real text, photos it can see, a wait for the next code, and sending only when you say so. Zero dependencies.",
+  "type": "module",
+  "imports": {
+    "#*": "./src/*.ts"
+  },
+  "license": "MIT",
+  "bin": {
+    "imessage-mcp": "dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@11.6.0",
+  "scripts": {
+    "dev": "node src/main.ts",
+    "build": "tsc --noEmit && tsup",
+    "prepublishOnly": "npm run lint && npm test && npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "format": "biome check --write",
+    "lint": "biome check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.8",
+    "@types/node": "^24.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selan-ai/imessage-mcp.git"
+  },
+  "homepage": "https://github.com/selan-ai/imessage-mcp",
+  "bugs": {
+    "url": "https://github.com/selan-ai/imessage-mcp/issues"
+  },
+  "keywords": [
+    "imessage",
+    "messages",
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "macos"
+  ]
+}
